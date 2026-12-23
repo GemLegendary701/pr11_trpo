@@ -1,0 +1,94 @@
+﻿<Window x:Class="pr11.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Менеджер файловых операций"
+        Height="720" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="130"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Исходный файл:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtSourceFile" Grid.Column="1" IsReadOnly="True" Margin="4,0"/>
+            <Button x:Name="btnChooseFile" Grid.Column="2" Content="Выбрать файл" Click="btnChooseFile_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="130"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Папка назначения:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtTargetFolder" Grid.Column="1" IsReadOnly="True" Margin="4,0"/>
+            <Button x:Name="btnChooseFolder" Grid.Column="2" Content="Выбрать папку" Click="btnChooseFolder_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="130"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Имя копии:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtNewName" Grid.Column="1" Margin="4,0"/>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <CheckBox x:Name="chkUseLog" Content="Вести журнал" IsChecked="True" VerticalAlignment="Center"/>
+            <TextBlock x:Name="txtLogPath" Grid.Column="1" VerticalAlignment="Center" Foreground="Gray" Margin="4,0"/>
+        </Grid>
+
+        <Button x:Name="btnExecute" Grid.Row="4" Content="Выполнить операцию" Height="32" Margin="0,4,0,8" Click="btnExecute_Click"/>
+
+        <TextBlock Grid.Row="5" Text="Информация о выполненной операции:" FontWeight="Bold"/>
+        <ListBox x:Name="lstInfo" Grid.Row="6" Margin="0,4,0,8">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Vertical" Margin="2">
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="7" Margin="0,4,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Журнал операций:" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock x:Name="txtLogStatus" Grid.Column="1" Foreground="Gray" VerticalAlignment="Center" Margin="8,0"/>
+            <Button x:Name="btnShowLog" Grid.Column="2" Content="Показать журнал" Margin="4,0" Click="btnShowLog_Click"/>
+            <Button x:Name="btnClearLog" Grid.Column="3" Content="Очистить журнал" Click="btnClearLog_Click"/>
+        </Grid>
+
+        <ListBox x:Name="lstLog" Grid.Row="8" Margin="0,4,0,0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
